@@ -1,3 +1,5 @@
+#include "../functions.HC"
+
 class Entry {
     U32 entry;
     U32 frequency;
@@ -24,21 +26,21 @@ U0 PrintEntrancesOfClass(U32 array[], U32 n) {
         U32 j = 0;
         U8 added = 0;
         while(j<last_position_added && !added) {
-          if(map[j*size].entry==array[i]) {
-            map[j*size].frequency++;
+          if(map[j].entry==array[i]) {
+            map[j].frequency++;
             added=1;
           }
           j++;
        }
        if(added==0) {
-           map[last_position_added*size].entry=array[i];
-           map[last_position_added*size].frequency=1;
+           map[last_position_added].entry=array[i];
+           map[last_position_added].frequency=1;
            last_position_added++;
        }
    } 
    
    for(U32 i = 0; i<last_position_added; i++) {
-        "Frequency: %d, Entry: %d\n",map[i*size].frequency,map[i*size].entry;
+        "Frequency: %d, Entry: %d\n",map[i].frequency,map[i].entry;
    }
 
    auto no1 = EntryNew(0,0);
@@ -46,18 +48,18 @@ U0 PrintEntrancesOfClass(U32 array[], U32 n) {
    auto no3 = EntryNew(0,0);
    
    for(U32 i = 0; i<last_position_added; i++) {
-        if(no1->frequency<map[i*size].frequency) {
-            no1 = &map[i*size];
+        if(no1->frequency<map[i].frequency) {
+            no1 = &map[i];
         }
    }
    for(U32 i = 0; i<last_position_added; i++) {
-        if(no2->frequency<map[i*size].frequency && map[i*size].entry!=(*no1).entry) {
-            no2 = &map[i*size];
+        if(no2->frequency<map[i].frequency && map[i].entry!=(*no1).entry) {
+            no2 = &map[i];
         }
    }
    for(U32 i = 0; i<last_position_added; i++) {
-        if(no3->frequency<map[i*size].frequency && map[i*size].entry!=(*no1).entry && map[i*size].entry!=(*no2).entry) {
-            no3 = &map[i*size];
+        if(no3->frequency<map[i].frequency && map[i].entry!=(*no1).entry && map[i].entry!=(*no2).entry) {
+            no3 = &map[i];
         }
    }
    "%d\n",no1->entry*no2->entry*no3->entry;
@@ -67,4 +69,7 @@ U0 PrintEntrancesOfClass(U32 array[], U32 n) {
 U0 Main() {
     U32 ints[21] = {57, 57,55 ,57 ,76 ,78 ,57 ,45 ,43 ,78 ,43, 76, 43, 78, 57, 45, 57 ,76 ,43, 43, 76};
     PrintEntrancesOfClass(ints,21);
+    U32 result[1999];
+    ReadInput(result, "input.txt");
+    PrintEntrancesOfClass(result,1999);
 }
